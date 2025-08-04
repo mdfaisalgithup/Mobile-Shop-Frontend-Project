@@ -32,7 +32,7 @@ if(!name || !price || !price || !catagory || !imageLink || !brandName || !rating
 
 
 
-fetch('https://server-site-black-three.vercel.app/addprouct', {
+fetch('https://mobile-shop-backend-project.vercel.app/addprouct', {
 headers: {
     'content-type' : 'application/json'
 },

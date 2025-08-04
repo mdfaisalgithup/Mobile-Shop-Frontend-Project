@@ -13,7 +13,7 @@ const MainRoot = () => {
         <Header></Header>
        {
 
-    navi.state == "loading" ?  <div className="flex justify-center"><span class="loading loading-spinner text-accent"></span></div> :   <Outlet></Outlet>
+    navi.state == "loading" ?  <div className="flex justify-center"><span clas="loading loading-spinner text-accent"></span></div> :   <Outlet></Outlet>
     }
 
        <Footer></Footer>

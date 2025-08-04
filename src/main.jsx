@@ -33,8 +33,7 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Home></Home>,
-        loader: () => fetch('https://server-site-black-three.vercel.app/addprouct')
+        element: <Home></Home>
        },
        {
         path: "/shop",
@@ -42,8 +41,8 @@ const router = createBrowserRouter([
        },
        {
         path: "/mycard",
-        element: <PrivateRoute><MyCard></MyCard></PrivateRoute> ,
-        loader: () => fetch('https://server-site-black-three.vercel.app/mycardall')
+        element: <PrivateRoute><MyCard></MyCard></PrivateRoute>,
+        loader: () => fetch('http://localhost:5000/mycardall')
        },
        {
         path: "/login",
@@ -63,17 +62,17 @@ const router = createBrowserRouter([
        {
         path: "/brand/:id",
         element: <PrivateRoute><BrandName></BrandName></PrivateRoute>,
-        loader: ({params}) => fetch(`https://server-site-black-three.vercel.app/brand/${params.id}`)
+        loader: ({params}) => fetch(`https://mobile-shop-eight.vercel.app/brand/${params.id}`)
        },
        {
         path: "/singles/:id",
         element: <PrivateRoute><SinglePage></SinglePage></PrivateRoute>,
-        loader: ({params}) => fetch(`https://server-site-black-three.vercel.app/singles/${params.id}`)
+        loader: ({params}) => fetch(`https://mobile-shop-eight.vercel.app/singles/${params.id}`)
        },
        {
         path: "/update/:id",
         element: <Update></Update>,
-        loader: ({params}) => fetch(`https://server-site-black-three.vercel.app/update/${params.id}`)
+        loader: ({params}) => fetch(`https://mobile-shop-eight.vercel.app/update/${params.id}`)
        }
       
   

@@ -1,26 +1,58 @@
-import { Link, useLoaderData } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { AiFillStar } from "react-icons/ai";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BsPersonCircle } from "react-icons/bs";
 
 
 const Home = () => {
-
-   
 const [dataStore, setStore] = useState([])
-const AllProduct = useLoaderData()
+const [AllProduct, setAllProduct] =  useState([])
+const [loading, setLoading] =  useState(true)
 
-fetch("https://server-site-black-three.vercel.app/catagory/headphone")
-.then(res => res.json())
-.then(result => setStore(result))
+
+
+// const catagory = {catagory: "Headphone"}
+
+useEffect(() => {
+
+   fetch(`https://mobile-shop-backend-project.vercel.app/catagory`)
+    .then((res) => res.json())
+    .then((result) => {
+      setStore(result);
+    })
+    .catch((error) => console.error(error));
+
+
+}, [])
+
+
+
+
+
+
+useEffect(() => {
+   setLoading(true)
+   fetch("https://mobile-shop-backend-project.vercel.app/alladdproucts")
+   .then(res => res.json())
+   .then(result => {
+      setAllProduct(result)
+      setLoading(false)
+   
+   
+   })
+
+}, [])
+
+
+
 
 
     return (
 
    <>
-<div className="w-full xl:h-[700px] lg:h-[700px] md:h-[600px] h-[500px] relative bg-[#c0c0c062]">
+<div className="w-full xl:h-[800px] lg:h-[700px] md:h-[600px] h-[500px] relative bg-[#000000e1]">
 
-<img className="w-full h-full opacity-40" src="https://i.ibb.co/sWS2JTP/christian-wiediger-70ku6-P7kgmc-unsplash.jpg" alt="" />
+<img className="w-full h-full opacity-40" src="https://i.ibb.co/B5qmKKTZ/unnamed.jpg" alt="" />
 
 
 <div className="p-5 absolute top-0 w-full h-full flex justify-center items-center">
@@ -28,13 +60,13 @@ fetch("https://server-site-black-three.vercel.app/catagory/headphone")
 
 <div className="xl:w-1/2 lg:w-1/2 w-full">
 <div className="space-y-5">
-<h2 className="font-bold text-[#000] xl:text-[35px] lg:text-[35px] md:text-[30px] text-[20px] text-center">Our Best Shop And Best Service</h2>
+<h2 className="font-bold text-[#fff] xl:text-[35px] lg:text-[35px] md:text-[30px] text-[20px] text-center">Our Best Shop And Best Service</h2>
 
-<p className="font-bold text-[#000] text-center xl:text-[20px] text-[13px]">The Xiaomi Pad 6 features a stunning 11-inch WQHD+ display with a 144Hz variable refresh rate, Dolby Vision, and HDR10 support. Powered by the Snapdragon 870 Mobile Platform, it delivers flagship-level performance, making it suitable for tasks ranging from gaming to video editing.</p>
+<p className="font-bold text-[#fff9] text-center xl:text-[20px] text-[13px]">The Xiaomi Pad 6 features a stunning 11-inch WQHD+ display with a 144Hz variable refresh rate, Dolby Vision, and HDR10 support. Powered by the Snapdragon 870 Mobile Platform, it delivers flagship-level performance, making it suitable for tasks ranging from gaming to video editing.</p>
 
 </div>
-<div className="my-5 text-center">
-<Link className="px-6 rounded-md py-3 bg-orange-400 font-bold hover:bg-orange-600 text-white">Buy Now</Link>
+<div className="my-6 text-center">
+<Link className="px-6 py-2 m-0 text-center bg-orange-400 font-bold hover:bg-orange-600 text-white">Buy Now</Link>
 </div>
 
 </div>
@@ -49,19 +81,26 @@ fetch("https://server-site-black-three.vercel.app/catagory/headphone")
    
 <div className="xl:mx-[240px] lg:mx-[100px] md:mx-[50px] mx-[10px] py-4">
     <h2 className="font-semibold my-2">All Products</h2>
-    <div className="grid xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5">
+
+
+{
+       AllProduct.length == 0 || loading ? 
+
+       <div className="flex justify-center w-full items-center h-[400px]">
+       <span className="loading  loading-spinner text-primary"></span>
+       </div> :    <div className="grid xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5">
 
 
    {
 
-  AllProduct.slice(0, 8)?.map((shows) => {
+  AllProduct.slice(0, 8)?.map((shows, index) => {
 
 
 
        return (
 
-        <>
-        <div className="border-[1px] rounded-md">
+        
+        <div key={index} className="border-[1px] rounded-md">
         <div>
         <img className="rounded-md mx-auto h-[250px]" src={shows?.imageLink} alt="" />
         <div className="m-5">  
@@ -82,7 +121,7 @@ fetch("https://server-site-black-three.vercel.app/catagory/headphone")
         <Link to={`singles/${shows?._id}`}><button className="bg-[#FED700] rounded-b-md hover:bg-[#f39c12] px-4 py-2 font-bold w-full">Details</button></Link>
         </div>
       </div>
-</>
+
 
        )
 
@@ -91,10 +130,12 @@ fetch("https://server-site-black-three.vercel.app/catagory/headphone")
 })
    }
 </div>
+}
 
 
-{/* <button type="button" onClick={showAll} className="bg-[#FED700] rounded-b-md hover:bg-[#f39c12] px-4 py-2 font-bold w-full">Show All</button>
-   */}
+
+
+
 
 </div>
 
@@ -138,15 +179,22 @@ fetch("https://server-site-black-three.vercel.app/catagory/headphone")
 <h2 className="font-semibold my-2">Headphone Shop</h2>
 
 <div>
-<div className="grid xl:grid-cols-3 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5">
+
+
+   {
+      dataStore.length == 0 || loading ? 
+
+      <div className="flex justify-center w-full items-center h-[400px]">
+      <span className="loading  loading-spinner text-primary"></span>
+      </div> : <div className="grid xl:grid-cols-3 lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5">
 
 {
 
-dataStore?.map((headphone) => {
+ dataStore.map((headphone, index) => {
     return (
 
-     <>
-     <div className="border-[1px] rounded-md">
+     
+     <div key={index} className="border-[1px] rounded-md">
      <div>
      <img className="rounded-md h-[250px] mx-auto" src={headphone?.imageLink} alt="" />
      <div className="m-5">  
@@ -167,7 +215,7 @@ dataStore?.map((headphone) => {
      <Link to={`singles/${headphone?._id}`}><button className="bg-[#FED700] rounded-b-md hover:bg-[#f39c12] px-4 py-2 font-bold w-full">Details</button></Link>
      </div>
    </div>
-</>
+
 
     )
 
@@ -176,6 +224,10 @@ dataStore?.map((headphone) => {
 })
 }
 </div>
+   }
+
+
+
 </div>
 </div>
 
@@ -186,13 +238,13 @@ dataStore?.map((headphone) => {
 
 <div className="flex justify-center gap-5">
 
-<img className="w-[7%] shadow-xl rounded-full" src="https://i.ibb.co/1r3NWyp/download.png" alt="" />
+<img className="w-[7%] shadow-xl rounded-full" src="https://i.ibb.co/VpQRfV1Z/images.png" alt="" />
 
-<img className="w-[7%] shadow-xl  rounded-full" src="https://i.ibb.co/QbDhtK9/download.png" alt="" />
+<img className="w-[9%] shadow-xl  rounded-full" src="https://i.ibb.co/SDcBVXFT/download.png" alt="" />
 
-<img className="w-[7%] shadow-xl  rounded-full" src="https://i.ibb.co/YbzsZbz/download.png" alt="" />
+<img className="w-[7%] shadow-xl  rounded-full" src="https://i.ibb.co/WWcxkg1g/download.png" alt="" />
 
-<img className="w-[7%] shadow-xl  rounded-full" src="https://i.ibb.co/pxrn7QW/download.png" alt="" />
+<img className="w-[7%] shadow-xl  rounded-full" src="https://i.ibb.co/W4SSFS9S/download.png" alt="" />
 </div>
 </div>
 

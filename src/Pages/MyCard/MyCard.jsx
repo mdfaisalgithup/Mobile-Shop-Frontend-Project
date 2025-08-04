@@ -9,7 +9,7 @@ let totalPrice = 0;
 const deleteBtn = (id) => {
 
 
-fetch(`https://server-site-black-three.vercel.app/delete/${id}`, {
+fetch(`https://mobile-shop-backend-project.vercel.app/delete/${id}`, {
 
 method: "DELETE"
 

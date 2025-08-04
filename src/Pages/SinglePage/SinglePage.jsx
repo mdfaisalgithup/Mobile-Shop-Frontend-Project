@@ -13,7 +13,7 @@ const mycard = (data) => {
   const JsonData = JSON.stringify(data)
 
 
-fetch("hhttps://server-site-black-three.vercel.app/addmycard", {
+fetch("https://mobile-shop-backend-project.vercel.app/addmycard", {
 
   headers: {"Content-Type": "application/json"},
   method: "POST",
